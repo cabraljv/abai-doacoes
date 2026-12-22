@@ -209,6 +209,12 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
 .insta-quadro { container-type: inline-size; padding: .75rem; border-radius: 1.75rem; background: #fff; }
 .insta iframe { display: block; width: 100%; height: calc(66.67cqw + 10.25rem); border: 0; border-radius: 1.1rem; background: var(--rosado); }
 
+.mural { display: none; grid-template-columns: repeat(3, 1fr); gap: 3px; overflow: hidden; border-radius: 1.1rem; text-decoration: none; }
+.mural img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; }
+.mural span { grid-column: 1 / -1; padding: 1rem .5rem .75rem; font-weight: 600; text-align: center; text-decoration: underline; text-underline-offset: .2em; }
+.sem-feed iframe { display: none; }
+.sem-feed .mural { display: grid; }
+
 /* Encerramento */
 .fim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); gap: clamp(3rem, 8vw, 8rem); align-items: center; padding-top: var(--vao); padding-bottom: clamp(5rem, 10vw, 9rem); }
 .fim-texto > p { max-width: 32rem; margin-top: 1.25rem; font-size: 1.3125rem; }

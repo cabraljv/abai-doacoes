@@ -161,6 +161,34 @@
   }, { rootMargin: '0px 0px -72px' });
   document.querySelectorAll('.heroi .botao, .pix, .coracao .botao').forEach(function (el) { olho.observe(el); });
 
+  // Feed do Instagram: ele manda mensagens para a página enquanto carrega. Se nada chegar
+  // (bloqueador, rede restrita), entra um mural com fotos da casa que abre o perfil.
+  var feed = document.querySelector('.insta-quadro'), feedVivo = false, prazo;
+  function mural() {
+    if (feedVivo) return;
+    if (!feed.querySelector('.mural')) {
+      var a = document.createElement('a');
+      a.className = 'mural';
+      a.href = 'https://www.instagram.com/abaiasilo/';
+      a.innerHTML = ['festa-amigos', 'almoco-900', 'festa-turma', 'cozinha', 'festa-abraco', 'fachada'].map(function (n) {
+        return '<img src="assets/img/' + n + '.webp" alt="">';
+      }).join('') + '<span>O feed não carregou aqui. Abrir @abaiasilo no Instagram</span>';
+      feed.appendChild(a);
+    }
+    feed.classList.add('sem-feed');
+  }
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.instagram.com') return;
+    feedVivo = true;
+    clearTimeout(prazo);
+    feed.classList.remove('sem-feed');
+  });
+  new IntersectionObserver(function (es, olhoFeed) {
+    if (!es[0].isIntersecting) return;
+    olhoFeed.disconnect();
+    prazo = setTimeout(mural, 9000);
+  }).observe(feed);
+
   // Vídeo da cozinha: toca sozinho só quando aparece na tela, sem som
   var video = document.querySelector('.cozinha video');
   var botao = document.querySelector('.cozinha button');

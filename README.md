@@ -21,6 +21,8 @@ e abra http://localhost:4173.
 - `js/fita.js`: a fita da logo e as bandeirinhas.
 - `js/desenhos.js`: os ícones. As animações deles ficam no fim de `css/style.css`.
 
+Ao mudar CSS ou JavaScript, aumente o número em `?v=` no `index.html`, para ninguém ficar com a versão antiga guardada no navegador.
+
 ## Créditos
 
 - Fonte Atkinson Hyperlegible Next, licença OFL, com o zero redesenhado sem o corte.
