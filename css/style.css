@@ -161,7 +161,7 @@ legend { padding: 0; margin-bottom: .8rem; font-size: 1.3125rem; font-weight: 60
 .passos svg { flex: none; width: 5.5rem; }
 
 /* Rotina da casa */
-.rotina, .festa, .historia, .fim { max-width: 90rem; margin: 0 auto; padding-inline: var(--lado); }
+.rotina, .festa, .historia, .insta, .fim { max-width: 90rem; margin: 0 auto; padding-inline: var(--lado); }
 .rotina { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(2.5rem, 8vw, 8rem); padding-top: var(--vao); align-items: center; }
 dl { margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
 dl > div { position: relative; min-height: 8rem; padding: 1.4rem 0 0 10.5rem; }
@@ -201,6 +201,13 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
 .historia-titulo svg { flex: none; width: clamp(7rem, 11vw, 10rem); }
 .historia-texto p { max-width: 40rem; }
 .historia-texto p + p { margin-top: 1.1em; }
+
+/* Instagram */
+.insta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; padding-top: var(--vao); }
+.insta-texto > svg { width: clamp(7rem, 11vw, 10rem); margin-bottom: 1.25rem; }
+.insta-texto p { max-width: 30rem; margin: 1.1rem 0 1.75rem; font-size: 1.3125rem; }
+.insta-quadro { container-type: inline-size; padding: .75rem; border-radius: 1.75rem; background: #fff; }
+.insta iframe { display: block; width: 100%; height: calc(66.67cqw + 10.25rem); border: 0; border-radius: 1.1rem; background: var(--rosado); }
 
 /* Encerramento */
 .fim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); gap: clamp(3rem, 8vw, 8rem); align-items: center; padding-top: var(--vao); padding-bottom: clamp(5rem, 10vw, 9rem); }
@@ -248,7 +255,7 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
   .heroi-texto .botao { width: 100%; }
 
   .pix { border-radius: 1.75rem; }
-  .pix-dentro, .rotina, .fim, .historia { grid-template-columns: minmax(0, 1fr); }
+  .pix-dentro, .rotina, .fim, .historia, .insta { grid-template-columns: minmax(0, 1fr); }
   .pix-dentro { grid-template-areas: "form" "passos" "chave" "qr"; padding: 2.25rem 1.25rem 2rem; }
   .pix-form > *, .valores, .campo-valor, .chave { max-width: none; }
   .passos { grid-template-columns: 1fr; gap: 1.1rem; margin-top: 2rem; }
@@ -283,6 +290,14 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
   .historia-titulo { gap: 1.1rem; }
   .historia-titulo svg { width: 6rem; }
 
+  .insta { gap: 2rem; }
+  .insta-texto { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.1rem; }
+  .insta-texto h2 { flex: 1 1 11.5rem; }
+  .insta-texto > svg { width: min(6rem, 27vw); margin: 0; }
+  .insta-texto p { flex-basis: 100%; margin: 1rem 0 1.25rem; font-size: 1.1875rem; }
+  .insta-texto .botao { width: 100%; }
+  .insta-quadro { margin-inline: -.5rem; padding: .5rem; }
+  .insta iframe { height: calc(66.67cqw + 9.25rem); }
   .fim { gap: 2.5rem; }
   .contatos { justify-items: stretch; }
   .contatos svg { width: 3.75rem; }

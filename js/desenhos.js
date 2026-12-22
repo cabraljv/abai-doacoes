@@ -77,6 +77,13 @@
       g('dedo', '<rect x="31" y="68" width="36" height="13" rx="6.5" fill="' + VERDE + '"/>', linha('M44 74.500l3.5 3 6-6', '#fff', 2.6))
     ],
     confirmar: [bola(48, 48, 40, '#fff'), T('mel', 7, arco(45, 45, 41, 41, -50, 290)), g('confere', T('fita', 9, [[27, 40], [44, 58], [76, 20]], 1, [0, 13]))],
+    camera: [
+      '<rect x="12" y="24" width="78" height="66" rx="8" fill="' + CREME + '"/>', forma('M32 24l6-11h26l6 11z', MARROM),
+      T('fita', 9, [[8, 20], [84, 20], [84, 84], [8, 84], [8, 20]], 1),
+      T('mel', 7, arco(48, 53, 21, 21, -60, 310)), bola(51, 57, 14, AZUL), bola(46, 52, 4, CREME),
+      bola(79, 35, 3.5, ROSA), g('brilho', linha('M86 12l6-7M94 20l8-2M76 10l1-8', MEL, 4)),
+      g('bate', coracao(16, 12, 22, ROSA))
+    ],
     fogueira: [
       g('faisca', bola(30, 28, 2.5, MEL)), g('faisca v2', bola(62, 20, 2, BRASA)), g('faisca v3', bola(70, 34, 2.5, MEL)),
       g('chama-1', forma('M48 6c4 18 28 28 26 52-1 18-13 26-26 26S23 76 22 58c-1-13 8-18 10-30 6 4 8 8 9 13 6-10 9-20 7-35z', BRASA)),

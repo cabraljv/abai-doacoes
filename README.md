@@ -17,6 +17,7 @@ e abra http://localhost:4173.
 - `index.html`: todos os textos.
 - `js/pix.js`: monta o Pix Copia e Cola. O código base foi emitido pelo Bradesco para a ABAI; a página acrescenta o valor, a descrição e o identificador `SITEABAI`, que mostra à associação quais doações vieram do site. Teste com `node --test tests/pix.test.cjs`.
 - `js/doar.js`: escolha de valor, QR code, botões de copiar e vídeo da cozinha.
+- Feed do Instagram: incorporação oficial do perfil @abaiasilo, atualiza sozinho.
 - `js/fita.js`: a fita da logo e as bandeirinhas.
 - `js/desenhos.js`: os ícones. As animações deles ficam no fim de `css/style.css`.
 
