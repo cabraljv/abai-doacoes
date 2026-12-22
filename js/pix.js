@@ -1,8 +1,13 @@
-// Monta o "Pix Copia e Cola" da ABAI. O código base é o que o Bradesco emitiu
-// para a associação; aqui só entra o campo 54 (valor) e o CRC é recalculado.
+// Monta o "Pix Copia e Cola" da ABAI a partir dos dados do código que o Bradesco
+// emitiu para a associação (BASE), acrescentando valor e identificação do site.
 (function (root) {
   var BASE = '00020126360014BR.GOV.BCB.PIX0114197127850001535204000053039865802BR5904ABAI6010GUARACIABA62070503***6304C754';
-  var CAMPO_MOEDA = '5303986';
+  var CHAVE = '19712785000153';
+  // Identificador (txid): o banco repassa para a ABAI, que sabe que a doação veio do site.
+  // Só letras e números, até 25. Use '***' para desligar.
+  var IDENTIFICADOR = 'SITEABAI';
+  // Descrição que aparece para quem está doando. Sem acentos, até 55 caracteres.
+  var DESCRICAO = 'Doacao pelo site da ABAI';
   var MAXIMO = 99999.99;
 
   // CRC-16/CCITT-FALSE, exigido pelo padrão EMV do Pix
@@ -25,15 +30,21 @@
     return n > 0 && n <= MAXIMO ? n : null;
   }
 
-  function codigoPix(valor) {
-    if (valor == null) return BASE;
-    var v = valor.toFixed(2);
-    var campo = '54' + String(v.length).padStart(2, '0') + v;
-    var corpo = BASE.slice(0, -4).replace(CAMPO_MOEDA + '5802', CAMPO_MOEDA + campo + '5802');
+  // Todo campo do Pix é: código (2 dígitos) + tamanho (2 dígitos) + conteúdo
+  function campo(id, texto) { return id + String(texto.length).padStart(2, '0') + texto; }
+
+  function montar(valor, identificador, descricao) {
+    var conta = campo('00', 'BR.GOV.BCB.PIX') + campo('01', CHAVE) + (descricao ? campo('02', descricao) : '');
+    var corpo = campo('00', '01') + campo('26', conta) + campo('52', '0000') + campo('53', '986') +
+      (valor == null ? '' : campo('54', valor.toFixed(2))) +
+      campo('58', 'BR') + campo('59', 'ABAI') + campo('60', 'GUARACIABA') +
+      campo('62', campo('05', identificador)) + '6304';
     return corpo + crc16(corpo);
   }
 
-  var api = { BASE: BASE, crc16: crc16, lerValor: lerValor, codigoPix: codigoPix };
+  function codigoPix(valor) { return montar(valor, IDENTIFICADOR, DESCRICAO); }
+
+  var api = { BASE: BASE, montar: montar, crc16: crc16, lerValor: lerValor, codigoPix: codigoPix };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Pix = api;
 })(this);

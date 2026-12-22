@@ -1,13 +1,18 @@
 (function () {
   var form = document.querySelector('.pix-form');
-  var outro = document.querySelector('#outro-valor');
-  var campoOutro = document.querySelector('.campo-outro');
+  var campo = document.querySelector('#valor-digitado');
   var erro = document.querySelector('#erro-valor');
   var aviso = document.querySelector('#aviso');
   var legenda = document.querySelector('#qr-valor');
   var figura = document.querySelector('#qr');
-  var manual = document.querySelector('.codigo-manual');
+  var recados = document.querySelectorAll('[data-recado]');
+  var manual = document.querySelector('[data-recado=manual]');
+  var botaoCopiar = form.querySelector('[type=submit]');
+  var botaoChave = document.querySelector('#copiar-chave');
+  var rotulosChave = document.querySelector('.chave-rotulos').children;
+  var rotuloCampo = document.querySelector('[for=valor-digitado]');
   var reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  var voltaCodigo, voltaChave;
 
   function escolha() { return form.elements.valor.value; }
 
@@ -15,7 +20,7 @@
   function valorAtual() {
     if (escolha() === 'livre') return null;
     if (escolha() !== 'outro') return Number(escolha());
-    var v = Pix.lerValor(outro.value);
+    var v = Pix.lerValor(campo.value);
     return v === null ? undefined : v;
   }
 
@@ -28,73 +33,141 @@
     figura.innerHTML = '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
 
+  // Textos que se revezam ficam todos na página, um sobre o outro (.troca no CSS).
+  // Trocar qual aparece não muda o tamanho da seção.
+  function mostrar(lista, qual) {
+    [].forEach.call(lista, function (el) { el.classList.toggle('visivel', el === qual); });
+  }
+  function rotulo(botao, i) { var r = botao.querySelector('.troca').children; mostrar(r, r[i]); }
+  function recado(nome) { mostrar(recados, document.querySelector('[data-recado=' + nome + ']')); }
+
+  function mostrarErro(sim) {
+    mostrar([rotuloCampo, erro], sim ? erro : rotuloCampo);
+    campo.setAttribute('aria-invalid', sim ? 'true' : 'false');
+    if (sim) aviso.textContent = erro.textContent;
+  }
+
   function atualizar() {
-    var usandoOutro = escolha() === 'outro';
-    campoOutro.hidden = !usandoOutro;
     var v = valorAtual();
+    recado('inicio');
     aviso.textContent = '';
-    manual.hidden = true;
-    if (v !== undefined) mostrarErro('');
+    clearTimeout(voltaCodigo);
+    rotulo(botaoCopiar, 0);
+    mostrarErro(false);
     desenharQR(Pix.codigoPix(v === undefined ? null : v));
-    legenda.textContent = v ? 'Valor: ' + reais.format(v) : 'Você digita o valor no app do banco.';
-  }
-
-  function mostrarErro(texto) {
-    erro.textContent = texto;
-    outro.setAttribute('aria-invalid', texto ? 'true' : 'false');
-  }
-
-  function copiar(texto, sucesso) {
-    function copiou() {
-      manual.hidden = true;
-      aviso.textContent = sucesso;
-    }
-    // Navegadores internos (WhatsApp, Instagram) podem bloquear a API nova:
-    // tenta o método antigo e, se também falhar, deixa o código selecionado.
-    function jeitoAntigo() {
-      manual.hidden = false;
-      manual.value = texto;
-      manual.focus();
-      manual.setSelectionRange(0, texto.length);
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      if (ok) copiou();
-      else aviso.textContent = 'O navegador não deixou copiar. O código está selecionado acima: copie manualmente.';
-    }
-    if (navigator.clipboard) navigator.clipboard.writeText(texto).then(copiou, jeitoAntigo);
-    else jeitoAntigo();
+    legenda.textContent = v ? 'Valor: ' + reais.format(v) : 'O valor você decide no banco.';
   }
 
   form.addEventListener('change', function (e) {
+    if (e.target.name !== 'valor') return;
+    var fixo = Number(e.target.value);
+    campo.value = fixo ? fixo + ',00' : '';
+    campo.placeholder = e.target.value === 'outro' ? '35,00' : 'você decide';
     atualizar();
-    if (e.target.value === 'outro') outro.focus();
+    if (e.target.value === 'outro') campo.focus({ preventScroll: true });
   });
-  outro.addEventListener('input', atualizar);
+  // Digitar no campo já escolhe "Outro valor"
+  campo.addEventListener('input', function () {
+    form.elements.valor.value = 'outro';
+    campo.placeholder = '35,00';
+    atualizar();
+  });
+
+  // Navegadores internos (WhatsApp, Instagram) podem bloquear a API nova de cópia;
+  // nesse caso tenta a antiga, que precisa de um campo selecionado.
+  function copiar(texto, deuCerto, falhou) {
+    function jeitoAntigo() {
+      var t = document.createElement('textarea'), foco = document.activeElement, ok = false;
+      t.value = texto;
+      t.readOnly = true;
+      t.className = 'so-leitor';
+      document.body.appendChild(t);
+      t.focus({ preventScroll: true });
+      t.setSelectionRange(0, texto.length);
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      if (foco && foco.focus) foco.focus({ preventScroll: true });
+      if (ok) deuCerto(); else falhou();
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(texto).then(deuCerto, jeitoAntigo);
+    else jeitoAntigo();
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = valorAtual();
     if (v === undefined) {
-      mostrarErro('Digite um valor maior que zero, como 35 ou 35,50.');
-      outro.focus();
+      mostrarErro(true);
+      campo.focus({ preventScroll: true });
       return;
     }
-    copiar(Pix.codigoPix(v), 'Código copiado. Agora abra o app do seu banco, entre em Pix e escolha Pix Copia e Cola.');
+    var codigo = Pix.codigoPix(v);
+    clearTimeout(voltaCodigo);
+    copiar(codigo, function () {
+      recado('copiado');
+      aviso.textContent = 'Código copiado. No app do banco, escolha Pix Copia e Cola.';
+      rotulo(botaoCopiar, 1);
+      if (document.activeElement === campo) campo.blur();
+      soltarCoracoes(botaoCopiar);
+      voltaCodigo = setTimeout(function () { rotulo(botaoCopiar, 0); }, 4000);
+    }, function () {
+      recado('manual');
+      manual.value = codigo;
+      manual.focus({ preventScroll: true });
+      manual.select();
+      rotulo(botaoCopiar, 2);
+      aviso.textContent = 'O navegador não deixou copiar. O código está selecionado: copie manualmente.';
+    });
   });
 
-  document.querySelector('#copiar-chave').addEventListener('click', function () {
-    copiar('19712785000153', 'Chave copiada. No app do seu banco, escolha Pix com chave CNPJ e cole.');
+  botaoChave.addEventListener('click', function () {
+    clearTimeout(voltaChave);
+    copiar('19712785000153', function () {
+      rotulo(botaoChave, 1);
+      mostrar(rotulosChave, rotulosChave[1]);
+      aviso.textContent = 'Chave copiada. No app do banco, escolha Pix com chave CNPJ e cole.';
+      soltarCoracoes(botaoChave);
+    }, function () {
+      getSelection().selectAllChildren(document.querySelector('#chave-cnpj'));
+      mostrar(rotulosChave, rotulosChave[2]);
+    });
+    voltaChave = setTimeout(function () {
+      rotulo(botaoChave, 0);
+      mostrar(rotulosChave, rotulosChave[0]);
+    }, 5000);
   });
 
   atualizar();
+
+  // No celular o QR abre numa janela por cima da página, sem esticar a seção
+  var janela = document.querySelector('.qr-janela'), painel = document.querySelector('.qr-painel');
+  var conteudo = document.querySelector('.qr-dentro');
+  painel.classList.add('com-janela');
+  document.querySelector('.qr-abrir').addEventListener('click', function () {
+    janela.insertBefore(conteudo, janela.firstChild);
+    janela.showModal();
+  });
+  janela.addEventListener('click', function (e) {
+    if (e.target === janela || e.target.closest('.botao')) janela.close();
+  });
+  janela.addEventListener('close', function () { painel.appendChild(conteudo); });
+  matchMedia('(min-width: 900px)').addEventListener('change', function () { if (janela.open) janela.close(); });
+
+  // Barra fixa do celular: some quando já há um botão de doar (ou o próprio Pix) na tela
+  var barra = document.querySelector('.barra'), vistos = new Set();
+  var olho = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
+    barra.classList.toggle('escondida', vistos.size > 0);
+  }, { rootMargin: '0px 0px -72px' });
+  document.querySelectorAll('.heroi .botao, .pix, .coracao .botao').forEach(function (el) { olho.observe(el); });
 
   // Vídeo da cozinha: toca sozinho só quando aparece na tela, sem som
   var video = document.querySelector('.cozinha video');
   var botao = document.querySelector('.cozinha button');
   var pausado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function rotulo() { botao.textContent = video.paused ? 'Ver o vídeo' : 'Pausar'; }
-  video.addEventListener('play', rotulo);
-  video.addEventListener('pause', rotulo);
+  function rotuloVideo() { botao.textContent = video.paused ? 'Ver o vídeo' : 'Pausar'; }
+  video.addEventListener('play', rotuloVideo);
+  video.addEventListener('pause', rotuloVideo);
   botao.hidden = false;
   botao.addEventListener('click', function () {
     pausado = !video.paused;

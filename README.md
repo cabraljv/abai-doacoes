@@ -2,6 +2,8 @@
 
 Página única para arrecadar doações por Pix para a Associação Beneficente de Amparo aos Idosos de Guaraciaba - MG (CNPJ 19.712.785/0001-53).
 
+No ar em https://cabraljv.github.io/abai-doacoes/. Todo envio para a branch `main` atualiza o site.
+
 HTML, CSS e JavaScript puros, sem build. Para ver no computador:
 
 ```
@@ -13,12 +15,14 @@ e abra http://localhost:4173.
 ## Onde fica cada coisa
 
 - `index.html`: todos os textos.
-- `js/pix.js`: monta o Pix Copia e Cola. O código base foi emitido pelo Bradesco para a ABAI; a página só acrescenta o valor e recalcula o CRC. Teste com `node --test tests/pix.test.cjs`.
+- `js/pix.js`: monta o Pix Copia e Cola. O código base foi emitido pelo Bradesco para a ABAI; a página acrescenta o valor, a descrição e o identificador `SITEABAI`, que mostra à associação quais doações vieram do site. Teste com `node --test tests/pix.test.cjs`.
 - `js/doar.js`: escolha de valor, QR code, botões de copiar e vídeo da cozinha.
-- `js/fita.js`: a fita vermelha da logo, os desenhos e as bandeirinhas.
+- `js/fita.js`: a fita da logo e as bandeirinhas.
+- `js/desenhos.js`: os ícones. As animações deles ficam no fim de `css/style.css`.
 
 ## Créditos
 
 - Fonte Atkinson Hyperlegible Next, licença OFL, com o zero redesenhado sem o corte.
+- Fonte Caprasimo, licença OFL.
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), licença MIT.
 - Fotos, vídeo e logo pertencem à ABAI. Não reutilize sem autorização.

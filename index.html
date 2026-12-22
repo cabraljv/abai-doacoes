@@ -2,17 +2,24 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Doe para a ABAI, o lar de idosos de Guaraciaba - MG</title>
 <meta name="description" content="A ABAI cuida de 30 idosos em Guaraciaba, Minas Gerais, 24 horas por dia. Doe qualquer valor com Pix.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fdf4f2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Trinta idosos, seis refeições por dia. Ajude a servir a próxima.">
+<meta property="og:title" content="Trinta idosos, uma casa cheia de cuidado. Ajude a manter.">
 <meta property="og:description" content="Doe qualquer valor com Pix para a ABAI, o lar de idosos de Guaraciaba - MG.">
+<meta property="og:url" content="https://cabraljv.github.io/abai-doacoes/">
+<meta property="og:image" content="https://cabraljv.github.io/abai-doacoes/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cabraljv.github.io/abai-doacoes/">
 <link rel="icon" href="assets/img/icone.png">
 <link rel="apple-touch-icon" href="assets/img/icone.png">
 <link rel="preload" href="assets/fonts/atkinson-abai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,8 +38,8 @@
 
   <section class="heroi">
     <div class="heroi-texto">
-      <h1>Trinta idosos, seis refeições por dia. Ajude a servir a próxima.</h1>
-      <p>A ABAI cuida de 30 idosos em Guaraciaba, Minas Gerais, 24 horas por dia. Sua doação ajuda a manter a casa funcionando.</p>
+      <h1>Trinta idosos, uma casa cheia de cuidado. Ajude a manter.</h1>
+      <p>A ABAI é o lar de 30 idosos em Guaraciaba, Minas Gerais, com cuidado 24 horas, refeições, fisioterapia e atendimento médico. Sua doação ajuda a manter tudo isso.</p>
       <a class="botao grande" href="#doar">Doar com Pix</a>
     </div>
     <img class="heroi-foto" src="assets/img/almoco-1600.webp" srcset="assets/img/almoco-900.webp 900w, assets/img/almoco-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="1600" height="1600" fetchpriority="high" alt="Moradora da ABAI, de touca azul, sorri e mostra um prato cheio com macarrão, arroz, feijão, frango e ovo.">
@@ -49,25 +56,40 @@
             <label><input type="radio" name="valor" value="50"><span>R$ 50</span></label>
             <label><input type="radio" name="valor" value="100"><span>R$ 100</span></label>
             <label><input type="radio" name="valor" value="outro"><span>Outro valor</span></label>
-            <label class="livre"><input type="radio" name="valor" value="livre" checked><span>Decido no app do banco</span></label>
+            <label class="livre"><input type="radio" name="valor" value="livre" checked><span>Decidir no banco</span></label>
           </div>
-          <div class="campo-outro" hidden>
-            <label for="outro-valor">Valor em reais</label>
-            <input id="outro-valor" type="text" inputmode="decimal" autocomplete="off" placeholder="35,00" aria-describedby="erro-valor">
-            <p id="erro-valor" role="alert"></p>
+          <div class="campo-valor">
+            <div class="troca">
+              <label for="valor-digitado" class="visivel">Valor da doação</label>
+              <p id="erro-valor">Digite um valor, como 35,50</p>
+            </div>
+            <div class="campo-reais"><span aria-hidden="true">R$</span><input id="valor-digitado" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="você decide"></div>
           </div>
         </fieldset>
-        <button class="botao claro grande" type="submit">Copiar código Pix</button>
-        <textarea class="codigo-manual" rows="3" readonly hidden aria-label="Código Pix para copiar"></textarea>
-        <p id="aviso" role="status"></p>
-        <p class="chave">Se preferir, use a chave CNPJ: <strong>19.712.785/0001-53</strong> <button type="button" id="copiar-chave">Copiar chave</button></p>
+        <button class="botao claro grande" type="submit"><span class="troca"><span class="visivel">Copiar código Pix</span><span>Copiado!</span><span>Copie abaixo</span></span></button>
+        <div class="troca recados">
+          <p data-recado="inicio" class="visivel">No app do banco, confira se o Pix está em nome de <strong>ASSOCIACAO BENEFICENTE A.&nbsp;A.&nbsp;IDOSOS</strong>.</p>
+          <p data-recado="copiado"><strong>Código copiado!</strong> No app do banco, escolha Pix Copia e Cola e confira o nome: <strong>ASSOCIACAO BENEFICENTE A.&nbsp;A.&nbsp;IDOSOS</strong>.</p>
+          <textarea data-recado="manual" readonly tabindex="-1" aria-label="Código Pix para copiar"></textarea>
+        </div>
+        <p id="aviso" class="so-leitor" role="status"></p>
       </form>
 
+      <div class="chave">
+        <p>
+          <span class="troca chave-rotulos"><span class="visivel">Ou use a chave CNPJ</span><span>Agora cole no banco</span><span>Copie a chave abaixo</span></span>
+          <strong id="chave-cnpj">19.712.785/0001-53</strong>
+        </p>
+        <button type="button" id="copiar-chave"><span class="troca"><span class="visivel">Copiar chave</span><span>Copiada!</span></span></button>
+      </div>
+
       <div class="qr-painel">
-        <p class="qr-titulo">Ou aponte a câmera do app do banco</p>
-        <div id="qr" role="img" aria-label="QR code Pix da ABAI"><img src="assets/img/qr-pix.svg" alt="" width="300" height="300"></div>
-        <p id="qr-valor">Você digita o valor no app do banco.</p>
-        <p class="confira"><strong>Confira antes de confirmar.</strong> O Pix precisa estar em nome de ASSOCIACAO BENEFICENTE A. A. IDOSOS, CNPJ 19.712.785/0001-53.</p>
+        <button type="button" class="qr-abrir" aria-haspopup="dialog">Mostrar o QR code</button>
+        <div class="qr-dentro">
+          <p class="qr-titulo">Aponte a câmera do app do banco</p>
+          <div id="qr" role="img" aria-label="QR code Pix da ABAI"><img src="assets/img/qr-pix.svg" alt="" width="300" height="300"></div>
+          <p id="qr-valor">O valor você decide no banco.</p>
+        </div>
       </div>
 
       <ol class="passos">
@@ -93,15 +115,20 @@
         <video src="assets/video/cozinha.mp4" poster="assets/img/cozinha.webp" width="478" height="850" muted loop playsinline preload="none" aria-label="Panelas de arroz, macarronada com ovo, feijão e frango no fogão da ABAI"></video>
         <button type="button" hidden>Ver o vídeo</button>
       </div>
-      <figcaption>Almoço saindo na cozinha da ABAI.</figcaption>
+      <figcaption>Na cozinha da ABAI.</figcaption>
     </figure>
   </section>
 
   <section class="festa">
     <svg class="bandeirinhas" aria-hidden="true"></svg>
+    <svg class="balao b1" data-desenho="balao"></svg>
+    <svg class="balao b2" data-desenho="balao"></svg>
     <div class="festa-texto">
+      <svg class="fogueira" data-desenho="fogueira"></svg>
+      <div>
       <h2>E em dia de festa, tem barraca da serfie</h2>
       <p>Só alegria, quentão, boa comida e muito amor. É o que dizem as placas do São João da casa.</p>
+      </div>
     </div>
     <img class="festa-1" src="assets/img/festa-amigos.webp" width="900" height="1600" loading="lazy" alt="Dois moradores de chapéu de palha e gravata xadrez, abraçados, na barraca de fotos da festa junina.">
     <img class="festa-2" src="assets/img/festa-turma.webp" width="900" height="1600" loading="lazy" alt="Duas moradoras de vestido florido e duas mulheres de branco sorriem juntas na barraca de fotos.">
@@ -124,15 +151,19 @@
     <div class="fim-texto">
       <h2>Estamos na Rua Coração de Maria, 199</h2>
       <p>Quer visitar ou ajudar de outro jeito? Fale com a casa por telefone ou WhatsApp.</p>
-      <p class="contatos">
-        <a href="https://wa.me/553138935198"><svg data-desenho="conversa"></svg><span>Chamar no WhatsApp</span></a>
-        <a href="tel:+553138935198"><svg data-desenho="telefone"></svg><span>Ligar para (31)&nbsp;3893&#8209;5198</span></a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Cora%C3%A7%C3%A3o%20de%20Maria%2C%20199%2C%20Guaraciaba%20-%20MG%2C%2035436-000"><svg data-desenho="mapa"></svg><span>Ver no mapa</span></a>
-      </p>
+      <ul class="contatos">
+        <li><a href="https://wa.me/553138935198"><svg data-desenho="conversa"></svg><span>Chamar no WhatsApp</span></a></li>
+        <li><a href="tel:+553138935198"><svg data-desenho="telefone"></svg><span>Ligar para (31)&nbsp;3893&#8209;5198</span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Cora%C3%A7%C3%A3o%20de%20Maria%2C%20199%2C%20Guaraciaba%20-%20MG%2C%2035436-000"><svg data-desenho="mapa"></svg><span>Ver no mapa</span></a></li>
+      </ul>
     </div>
     <div class="coracao"><a class="botao grande escuro" href="#doar">Doar com Pix</a></div>
   </section>
 </main>
+
+<div class="barra"><a class="botao" href="#doar">Doar com Pix</a></div>
+
+<dialog class="qr-janela" aria-label="QR code Pix da ABAI"><button type="button" class="botao">Fechar</button></dialog>
 
 <footer class="rodape">
   <img src="assets/img/logo-abai.png" width="732" height="732" loading="lazy" alt="ABAI, Associação Beneficente de Amparo aos Idosos">
@@ -145,5 +176,6 @@
 <script src="js/pix.js"></script>
 <script src="js/doar.js"></script>
 <script src="js/fita.js"></script>
+<script src="js/desenhos.js"></script>
 </body>
 </html>
