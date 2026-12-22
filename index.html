@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doe para a ABAI, o lar de idosos de Guaraciaba - MG</title>
+<meta name="description" content="A ABAI cuida de 30 idosos em Guaraciaba, Minas Gerais, 24 horas por dia. Doe qualquer valor com Pix.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Trinta idosos, seis refeições por dia. Ajude a servir a próxima.">
+<meta property="og:description" content="Doe qualquer valor com Pix para a ABAI, o lar de idosos de Guaraciaba - MG.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="apple-touch-icon" href="assets/img/icone.png">
+<link rel="preload" href="assets/fonts/atkinson-abai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="pular" href="#doar">Ir direto para a doação</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio">
+    <img src="assets/img/logo-coracao.png" width="332" height="280" alt="ABAI">
+    <span>Associação Beneficente de Amparo aos Idosos</span>
+  </a>
+  <a class="botao" href="#doar">Doar com Pix</a>
+</header>
+
+<main id="inicio">
+  <svg class="fita" aria-hidden="true"></svg>
+
+  <section class="heroi">
+    <div class="heroi-texto">
+      <h1>Trinta idosos, seis refeições por dia. Ajude a servir a próxima.</h1>
+      <p>A ABAI cuida de 30 idosos em Guaraciaba, Minas Gerais, 24 horas por dia. Sua doação ajuda a manter a casa funcionando.</p>
+      <a class="botao grande" href="#doar">Doar com Pix</a>
+    </div>
+    <img class="heroi-foto" src="assets/img/almoco-1600.webp" srcset="assets/img/almoco-900.webp 900w, assets/img/almoco-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="1600" height="1600" fetchpriority="high" alt="Moradora da ABAI, de touca azul, sorri e mostra um prato cheio com macarrão, arroz, feijão, frango e ovo.">
+  </section>
+
+  <section class="pix" id="doar" aria-labelledby="titulo-pix">
+    <div class="pix-dentro">
+      <form class="pix-form" novalidate>
+        <h2 id="titulo-pix">Doe qualquer valor com Pix</h2>
+        <fieldset>
+          <legend>Quanto você quer doar?</legend>
+          <div class="valores">
+            <label><input type="radio" name="valor" value="20"><span>R$ 20</span></label>
+            <label><input type="radio" name="valor" value="50"><span>R$ 50</span></label>
+            <label><input type="radio" name="valor" value="100"><span>R$ 100</span></label>
+            <label><input type="radio" name="valor" value="outro"><span>Outro valor</span></label>
+            <label class="livre"><input type="radio" name="valor" value="livre" checked><span>Decido no app do banco</span></label>
+          </div>
+          <div class="campo-outro" hidden>
+            <label for="outro-valor">Valor em reais</label>
+            <input id="outro-valor" type="text" inputmode="decimal" autocomplete="off" placeholder="35,00" aria-describedby="erro-valor">
+            <p id="erro-valor" role="alert"></p>
+          </div>
+        </fieldset>
+        <button class="botao claro grande" type="submit">Copiar código Pix</button>
+        <textarea class="codigo-manual" rows="3" readonly hidden aria-label="Código Pix para copiar"></textarea>
+        <p id="aviso" role="status"></p>
+        <p class="chave">Se preferir, use a chave CNPJ: <strong>19.712.785/0001-53</strong> <button type="button" id="copiar-chave">Copiar chave</button></p>
+      </form>
+
+      <div class="qr-painel">
+        <p class="qr-titulo">Ou aponte a câmera do app do banco</p>
+        <div id="qr" role="img" aria-label="QR code Pix da ABAI"><img src="assets/img/qr-pix.svg" alt="" width="300" height="300"></div>
+        <p id="qr-valor">Você digita o valor no app do banco.</p>
+        <p class="confira"><strong>Confira antes de confirmar.</strong> O Pix precisa estar em nome de ASSOCIACAO BENEFICENTE A. A. IDOSOS, CNPJ 19.712.785/0001-53.</p>
+      </div>
+
+      <ol class="passos">
+        <li><svg data-desenho="copiar"></svg><span>Copie o código Pix aqui na página.</span></li>
+        <li><svg data-desenho="banco"></svg><span>Abra o app do seu banco e escolha Pix Copia e Cola.</span></li>
+        <li><svg data-desenho="confirmar"></svg><span>Cole, confira o nome da ABAI e confirme.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rotina">
+    <div>
+      <h2>O que sua doação ajuda a manter</h2>
+      <dl>
+        <div><dt><svg data-desenho="relogio"></svg>A toda hora</dt><dd>Cuidado 24 horas, com uma equipe de 16 profissionais capacitados.</dd></div>
+        <div><dt><svg data-desenho="prato"></svg>Todo dia</dt><dd>6 refeições para cada um dos 30 idosos.</dd></div>
+        <div><dt><svg data-desenho="exercicio"></svg>Toda semana</dt><dd>Fisioterapia.</dd></div>
+        <div><dt><svg data-desenho="estetoscopio"></svg>Todo mês</dt><dd>Atendimento médico.</dd></div>
+      </dl>
+    </div>
+    <figure class="cozinha">
+      <div class="cozinha-quadro">
+        <video src="assets/video/cozinha.mp4" poster="assets/img/cozinha.webp" width="478" height="850" muted loop playsinline preload="none" aria-label="Panelas de arroz, macarronada com ovo, feijão e frango no fogão da ABAI"></video>
+        <button type="button" hidden>Ver o vídeo</button>
+      </div>
+      <figcaption>Almoço saindo na cozinha da ABAI.</figcaption>
+    </figure>
+  </section>
+
+  <section class="festa">
+    <svg class="bandeirinhas" aria-hidden="true"></svg>
+    <div class="festa-texto">
+      <h2>E em dia de festa, tem barraca da serfie</h2>
+      <p>Só alegria, quentão, boa comida e muito amor. É o que dizem as placas do São João da casa.</p>
+    </div>
+    <img class="festa-1" src="assets/img/festa-amigos.webp" width="900" height="1600" loading="lazy" alt="Dois moradores de chapéu de palha e gravata xadrez, abraçados, na barraca de fotos da festa junina.">
+    <img class="festa-2" src="assets/img/festa-turma.webp" width="900" height="1600" loading="lazy" alt="Duas moradoras de vestido florido e duas mulheres de branco sorriem juntas na barraca de fotos.">
+    <img class="festa-3" src="assets/img/festa-abraco.webp" width="900" height="1600" loading="lazy" alt="Mulher de óculos abraça um morador de chapéu de palha na barraca de fotos.">
+  </section>
+
+  <section class="historia">
+    <img class="fachada" src="assets/img/fachada.webp" width="1600" height="690" loading="lazy" alt="Fachada verde da casa, com o letreiro pintado Associação Beneficente de Amparo aos Idosos.">
+    <div class="historia-titulo">
+      <svg data-desenho="casa"></svg>
+      <h2>Uma casa que a cidade construiu</h2>
+    </div>
+    <div class="historia-texto">
+      <p>Nos anos 1980, muitos idosos de Guaraciaba continuavam no hospital depois da alta, porque a família não tinha como cuidar deles. Outros iam para asilos de Ponte Nova e Teixeiras, longe de suas raízes.</p>
+      <p>Em 1989, com os asilos vizinhos lotados, um grupo de moradores resolveu mudar isso. O Hospital Sant’Ana doou o terreno, vieram as promoções beneficentes e, em 4 de junho, nasceu a ABAI, com uma centena de sócios. Já são 37 anos.</p>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="fim-texto">
+      <h2>Estamos na Rua Coração de Maria, 199</h2>
+      <p>Quer visitar ou ajudar de outro jeito? Fale com a casa por telefone ou WhatsApp.</p>
+      <p class="contatos">
+        <a href="https://wa.me/553138935198"><svg data-desenho="conversa"></svg><span>Chamar no WhatsApp</span></a>
+        <a href="tel:+553138935198"><svg data-desenho="telefone"></svg><span>Ligar para (31)&nbsp;3893&#8209;5198</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Cora%C3%A7%C3%A3o%20de%20Maria%2C%20199%2C%20Guaraciaba%20-%20MG%2C%2035436-000"><svg data-desenho="mapa"></svg><span>Ver no mapa</span></a>
+      </p>
+    </div>
+    <div class="coracao"><a class="botao grande escuro" href="#doar">Doar com Pix</a></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img src="assets/img/logo-abai.png" width="732" height="732" loading="lazy" alt="ABAI, Associação Beneficente de Amparo aos Idosos">
+  <p><strong>Associação Beneficente de Amparo aos Idosos de Guaraciaba - MG</strong><br>
+  CNPJ 19.712.785/0001-53<br>
+  R. Coração de Maria, 199, Guaraciaba - MG, 35436-000</p>
+</footer>
+
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/pix.js"></script>
+<script src="js/doar.js"></script>
+<script src="js/fita.js"></script>
+</body>
+</html>
