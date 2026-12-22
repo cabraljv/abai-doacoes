@@ -207,8 +207,10 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
 .insta-texto > svg { width: clamp(7rem, 11vw, 10rem); margin-bottom: 1.25rem; }
 .insta-texto p { max-width: 30rem; margin: 1.1rem 0 1.75rem; font-size: 1.3125rem; }
 .insta-quadro { container-type: inline-size; padding: .75rem; border-radius: 1.75rem; background: #fff; }
-.insta iframe { display: block; width: 100%; height: calc(66.67cqw + 10.25rem); border: 0; border-radius: 1.1rem; background: var(--rosado); }
+.insta iframe { display: block; width: 100%; height: calc(66.67cqw + 149px); border: 0; border-radius: 1.1rem; background: var(--rosado); }
 
+/* O cabeçalho do Instagram cresce em quadros mais largos (medido no próprio feed) */
+@container (min-width: 480px) { .insta iframe { height: calc(66.67cqw + 159px); } }
 .mural { display: none; grid-template-columns: repeat(3, 1fr); gap: 3px; overflow: hidden; border-radius: 1.1rem; text-decoration: none; }
 .mural img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; }
 .mural span { grid-column: 1 / -1; padding: 1rem .5rem .75rem; font-weight: 600; text-align: center; text-decoration: underline; text-underline-offset: .2em; }
@@ -303,7 +305,6 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
   .insta-texto p { flex-basis: 100%; margin: 1rem 0 1.25rem; font-size: 1.1875rem; }
   .insta-texto .botao { width: 100%; }
   .insta-quadro { margin-inline: -.5rem; padding: .5rem; }
-  .insta iframe { height: calc(66.67cqw + 9.25rem); }
   .fim { gap: 2.5rem; }
   .contatos { justify-items: stretch; }
   .contatos svg { width: 3.75rem; }
