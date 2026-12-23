@@ -14,6 +14,10 @@
   var reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   var voltaCodigo, voltaChave;
 
+  // Medição de uso (js/vendor/umami.js). Só o nome da ação e a opção marcada, nunca o valor digitado.
+  // Se o medidor não carregou, não faz nada: doar não pode depender dele.
+  function medir(acao, dados) { try { window.umami.track(acao, dados); } catch (e) {} }
+
   function escolha() { return form.elements.valor.value; }
 
   // undefined = digitou algo inválido, null = sem valor definido
@@ -104,6 +108,7 @@
     var codigo = Pix.codigoPix(v);
     clearTimeout(voltaCodigo);
     copiar(codigo, function () {
+      medir('pix_copiado', { opcao: escolha() });
       recado('copiado');
       aviso.textContent = 'Código copiado. No app do banco, escolha Pix Copia e Cola.';
       rotulo(botaoCopiar, 1);
@@ -111,6 +116,7 @@
       soltarCoracoes(botaoCopiar);
       voltaCodigo = setTimeout(function () { rotulo(botaoCopiar, 0); }, 4000);
     }, function () {
+      medir('pix_copia_bloqueada');
       recado('manual');
       manual.value = codigo;
       manual.focus({ preventScroll: true });
@@ -123,6 +129,7 @@
   botaoChave.addEventListener('click', function () {
     clearTimeout(voltaChave);
     copiar('19712785000153', function () {
+      medir('chave_copiada');
       rotulo(botaoChave, 1);
       mostrar(rotulosChave, rotulosChave[1]);
       aviso.textContent = 'Chave copiada. No app do banco, escolha Pix com chave CNPJ e cole.';
@@ -146,6 +153,7 @@
   document.querySelector('.qr-abrir').addEventListener('click', function () {
     janela.insertBefore(conteudo, janela.firstChild);
     janela.showModal();
+    medir('qr_aberto');
   });
   janela.addEventListener('click', function (e) {
     if (e.target === janela || e.target.closest('.botao')) janela.close();
