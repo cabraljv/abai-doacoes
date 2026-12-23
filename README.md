@@ -20,7 +20,7 @@ e abra http://localhost:4173.
 - Feed do Instagram: incorporação oficial do perfil @abaiasilo, atualiza sozinho.
 - `favicon.ico`, `assets/icones/` e `manifest.webmanifest`: ícones do site. O SVG muda de cor no tema escuro; os PNG são para iPhone e Android.
 - `js/fita.js`: a fita da logo e as bandeirinhas.
-- `js/vendor/medicao.js`: mede visitas, cliques em copiar o Pix e erros da página, sem cookies, num Umami próprio. Fica no próprio site, e não carregado de fora, para que só um commit aqui possa mudar o que roda na página do Pix.
+- `js/eventos.js`: o que é medido (lista no começo do arquivo), sem cookies, num Umami próprio: partes vistas, valor do Pix copiado, saída e volta do banco. `js/vendor/medicao.js` envia e `js/vendor/gravacao.js` grava a tela para rever a visita; o que se digita nos campos não é gravado. Os dois ficam no próprio site, e não carregados de fora, para que só um commit aqui possa mudar o que roda na página do Pix.
 - `js/desenhos.js`: os ícones. As animações deles ficam no fim de `css/style.css`.
 
 Ao mudar CSS ou JavaScript, aumente o número em `?v=` no `index.html`, para ninguém ficar com a versão antiga guardada no navegador.

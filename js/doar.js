@@ -14,9 +14,8 @@
   var reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   var voltaCodigo, voltaChave;
 
-  // Medição de uso (js/vendor/medicao.js). Só o nome da ação e a opção marcada, nunca o valor digitado.
-  // Se o medidor não carregou, não faz nada: doar não pode depender dele.
-  function medir(acao, dados) { try { window.umami.track(acao, dados); } catch (e) {} }
+  // Para os eventos (js/eventos.js): "R$ 50,00" é para ler, reais é para somar
+  function doacao(v) { return v ? { valor: reais.format(v), reais: v } : { valor: 'a decidir no banco' }; }
 
   function escolha() { return form.elements.valor.value; }
 
@@ -64,6 +63,7 @@
 
   form.addEventListener('change', function (e) {
     if (e.target.name !== 'valor') return;
+    medir('valor_escolhido', { opcao: { livre: 'decidir no banco', outro: 'outro valor' }[escolha()] || 'R$ ' + escolha() });
     var fixo = Number(e.target.value);
     campo.value = fixo ? fixo + ',00' : '';
     campo.placeholder = e.target.value === 'outro' ? '35,00' : 'você decide';
@@ -72,6 +72,7 @@
   });
   // Digitar no campo já escolhe "Outro valor"
   campo.addEventListener('input', function () {
+    if (escolha() !== 'outro') medir('valor_escolhido', { opcao: 'outro valor' });
     form.elements.valor.value = 'outro';
     campo.placeholder = '35,00';
     atualizar();
@@ -101,6 +102,7 @@
     e.preventDefault();
     var v = valorAtual();
     if (v === undefined) {
+      medir('valor_invalido');
       mostrarErro(true);
       campo.focus({ preventScroll: true });
       return;
@@ -108,7 +110,7 @@
     var codigo = Pix.codigoPix(v);
     clearTimeout(voltaCodigo);
     copiar(codigo, function () {
-      medir('pix_copiado', { opcao: escolha() });
+      medir('pix_copiado', doacao(v));
       recado('copiado');
       aviso.textContent = 'Código copiado. No app do banco, escolha Pix Copia e Cola.';
       rotulo(botaoCopiar, 1);
@@ -116,7 +118,7 @@
       soltarCoracoes(botaoCopiar);
       voltaCodigo = setTimeout(function () { rotulo(botaoCopiar, 0); }, 4000);
     }, function () {
-      medir('pix_copia_bloqueada');
+      medir('pix_copia_bloqueada', doacao(v));
       recado('manual');
       manual.value = codigo;
       manual.focus({ preventScroll: true });
@@ -153,7 +155,7 @@
   document.querySelector('.qr-abrir').addEventListener('click', function () {
     janela.insertBefore(conteudo, janela.firstChild);
     janela.showModal();
-    medir('qr_aberto');
+    medir('qr_aberto', doacao(valorAtual()));
   });
   janela.addEventListener('click', function (e) {
     if (e.target === janela || e.target.closest('.botao')) janela.close();
