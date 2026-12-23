@@ -2,7 +2,7 @@
 
 Página única para arrecadar doações por Pix para a Associação Beneficente de Amparo aos Idosos de Guaraciaba - MG (CNPJ 19.712.785/0001-53).
 
-No ar em https://cabraljv.github.io/abai-doacoes/. Todo envio para a branch `main` atualiza o site.
+No ar em https://abaiasilo.org. Cada versão publicada é uma tag deste repositório.
 
 HTML, CSS e JavaScript puros, sem build. Para ver no computador:
 
