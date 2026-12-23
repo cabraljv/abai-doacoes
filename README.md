@@ -20,6 +20,7 @@ e abra http://localhost:4173.
 - Feed do Instagram: incorporação oficial do perfil @abaiasilo, atualiza sozinho.
 - `favicon.ico`, `assets/icones/` e `manifest.webmanifest`: ícones do site. O SVG muda de cor no tema escuro; os PNG são para iPhone e Android.
 - `js/fita.js`: a fita da logo e as bandeirinhas.
+- `js/vendor/umami.js`: mede visitas, cliques em copiar o Pix e erros da página, sem cookies, num Umami próprio. Fica no próprio site, e não carregado de fora, para que só um commit aqui possa mudar o que roda na página do Pix.
 - `js/desenhos.js`: os ícones. As animações deles ficam no fim de `css/style.css`.
 
 Ao mudar CSS ou JavaScript, aumente o número em `?v=` no `index.html`, para ninguém ficar com a versão antiga guardada no navegador.
@@ -31,4 +32,5 @@ As fotos ficam no navegador por um ano: ao trocar uma, use outro nome de arquivo
 - Fonte Atkinson Hyperlegible Next, licença OFL, com o zero redesenhado sem o corte.
 - Fonte Caprasimo, licença OFL.
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), licença MIT.
+- [Umami](https://github.com/umami-software/umami), licença MIT.
 - Fotos, vídeo e logo pertencem à ABAI. Não reutilize sem autorização.
