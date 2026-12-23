@@ -194,11 +194,15 @@
   addEventListener('load', function () {
     var rede = navigator.connection || {};
     if (rede.saveData || /2g/.test(rede.effectiveType || '')) return;
-    var ocioso = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+    // Com prazo: em aparelho ocupado, o navegador pode nunca se declarar ocioso
+    function ocioso(f) {
+      if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 1500 });
+      else setTimeout(f, 300);
+    }
     ocioso(function () {
       var fotos = [].slice.call(document.querySelectorAll('img[loading=lazy]')).map(function (img) {
         img.loading = 'eager';
-        return img.decode().catch(function () {});
+        return img.complete ? null : new Promise(function (ok) { img.onload = img.onerror = ok; });
       });
       Promise.all(fotos).then(function () {
         ocioso(function () { document.querySelector('.insta iframe').loading = 'eager'; });
