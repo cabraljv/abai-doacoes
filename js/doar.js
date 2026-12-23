@@ -14,7 +14,7 @@
   var reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   var voltaCodigo, voltaChave;
 
-  // Medição de uso (js/vendor/umami.js). Só o nome da ação e a opção marcada, nunca o valor digitado.
+  // Medição de uso (js/vendor/medicao.js). Só o nome da ação e a opção marcada, nunca o valor digitado.
   // Se o medidor não carregou, não faz nada: doar não pode depender dele.
   function medir(acao, dados) { try { window.umami.track(acao, dados); } catch (e) {} }
 
