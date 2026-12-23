@@ -24,6 +24,8 @@ e abra http://localhost:4173.
 
 Ao mudar CSS ou JavaScript, aumente o número em `?v=` no `index.html`, para ninguém ficar com a versão antiga guardada no navegador.
 
+As fotos ficam no navegador por um ano: ao trocar uma, use outro nome de arquivo. Os números no nome são a largura.
+
 ## Créditos
 
 - Fonte Atkinson Hyperlegible Next, licença OFL, com o zero redesenhado sem o corte.

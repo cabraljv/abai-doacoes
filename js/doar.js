@@ -170,7 +170,7 @@
       var a = document.createElement('a');
       a.className = 'mural';
       a.href = 'https://www.instagram.com/abaiasilo/';
-      a.innerHTML = ['festa-amigos', 'almoco-900', 'festa-turma', 'cozinha', 'festa-abraco', 'fachada'].map(function (n) {
+      a.innerHTML = ['festa-amigos-420', 'almoco-480', 'festa-turma-360', 'cozinha', 'festa-abraco-360', 'fachada-cel-640'].map(function (n) {
         return '<img src="assets/img/' + n + '.webp" alt="">';
       }).join('') + '<span>O feed não carregou aqui. Abrir @abaiasilo no Instagram</span>';
       feed.appendChild(a);
@@ -188,6 +188,23 @@
     olhoFeed.disconnect();
     prazo = setTimeout(mural, 9000);
   }).observe(feed);
+
+  // Depois que a página termina de abrir, adianta as fotos de baixo e então o Instagram,
+  // para já estarem prontos na rolagem. Quem economiza dados carrega só o que chegar a ver.
+  addEventListener('load', function () {
+    var rede = navigator.connection || {};
+    if (rede.saveData || /2g/.test(rede.effectiveType || '')) return;
+    var ocioso = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+    ocioso(function () {
+      var fotos = [].slice.call(document.querySelectorAll('img[loading=lazy]')).map(function (img) {
+        img.loading = 'eager';
+        return img.decode().catch(function () {});
+      });
+      Promise.all(fotos).then(function () {
+        ocioso(function () { document.querySelector('.insta iframe').loading = 'eager'; });
+      });
+    });
+  });
 
   // Vídeo da cozinha: toca sozinho só quando aparece na tela, sem som
   var video = document.querySelector('.cozinha video');

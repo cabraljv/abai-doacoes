@@ -195,7 +195,8 @@ figcaption { margin-top: .75rem; color: var(--texto-suave); font-size: 1.0625rem
 
 /* História */
 .historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; padding-top: var(--vao); }
-.fachada { grid-column: 1 / -1; width: 100%; border-radius: var(--canto); }
+.historia picture { grid-column: 1 / -1; }
+.fachada { width: 100%; border-radius: var(--canto); }
 .historia-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
 .historia-titulo h2 { flex: 1 1 11rem; }
 .historia-titulo svg { flex: none; width: clamp(7rem, 11vw, 10rem); }
